@@ -15,6 +15,9 @@ classifiers = [
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
     "Typing :: Typed",
+    # TIP: Uncomment if you don't intend it to be a PyPI project
+    # If so, adjust .github/workflows/publish-version.yaml
+    # "Private :: Do Not Upload",
 ]
 keywords = []
 
@@ -29,10 +32,17 @@ dynamic = ["version"]
 # TIP: Narrow Python version if it would fit your environment better
 # NOTE: If you narrow, modify .github/workflows/quality-assurance.yaml and tox.toml
 requires-python = ">=3.10,<4.0"
-dependencies = []
+dependencies = [
+    "concurrent-log-handler>=0.9.29",
+    "fastapi[standard]>=0.140.8",
+    "winloop>=0.5.0 ; sys_platform == 'win32'",
+    "uvloop>=0.22.1 ; sys_platform == 'linux'",
+    "rich>=15.0.0",
+]
 
 [dependency-groups]
 dev = [
+    "invoke>=3.0.3",
     "pre-commit~=4.0",
     "pyrefly~=1.0",
     "pyright>=1.1,<1.2",
@@ -57,6 +67,9 @@ Changelog = "https://github.com/soucelover/static-site-template/releases"
 # ============
 # Build System
 # ============
+[project.scripts]
+server = "server.__main__:main"
+
 [build-system]
 requires = ["hatchling", "hatch-vcs"]
 build-backend = "hatchling.build"
@@ -110,7 +123,17 @@ runtime-evaluated-base-classes = [
     "pydantic.BaseModel",
     "pydantic_settings.BaseSettings",
 ]
-runtime-evaluated-decorators = ["invoke.tasks.task"]
+runtime-evaluated-decorators = [
+    "invoke.tasks.task",
+    "fastapi.APIRouter.get",
+    "fastapi.APIRouter.post",
+    "fastapi.APIRouter.put",
+    "fastapi.APIRouter.delete",
+    "fastapi.APIRouter.options",
+    "fastapi.APIRouter.head",
+    "fastapi.APIRouter.patch",
+    "fastapi.APIRouter.trace",
+]
 
 # ================
 # Pyright Settings
