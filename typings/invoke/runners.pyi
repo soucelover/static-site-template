@@ -1,11 +1,12 @@
 from collections.abc import Callable, Generator, Iterable, Mapping
-from typing import IO, Any, Literal, Self, TextIO, TypedDict, Unpack, overload
+from typing import IO, Any, Literal, TextIO, TypeAlias, TypedDict, overload
 
 from invoke.context import Context
 from invoke.util import ExceptionHandlingThread
 from invoke.watchers import StreamWatcher
+from typing_extensions import Self, Unpack
 
-type _Hide = (
+_Hide: TypeAlias = (
     Literal[True, False, "out", "stdout", "err", "stderr", "both"] | None
 )
 

@@ -1,13 +1,18 @@
 from collections.abc import Callable, Iterable
 from inspect import Signature
-from typing import Any, Self, overload
+from typing import Any, Generic, ParamSpec, TypeVar, overload
 
 from invoke.config import Config
 from invoke.context import Context
 from invoke.parser import Argument
+from typing_extensions import Self
 
-class Task[**P, R]:
-    body: Callable[P, R]
+_P = ParamSpec("_P")
+_R = TypeVar("_R")
+_TaskT = TypeVar("_TaskT")
+
+class Task(Generic[_P, _R]):
+    body: Callable[_P, _R]
     __doc__: str | None
     __name__: str
     __module__: str
@@ -26,7 +31,7 @@ class Task[**P, R]:
 
     def __init__(
         self,
-        body: Callable[P, R],
+        body: Callable[_P, _R],
         name: str | None = ...,
         aliases: Iterable[str] = ...,
         positional: Iterable[str] | None = ...,
@@ -44,7 +49,7 @@ class Task[**P, R]:
     def name(self) -> str: ...
     def __eq__(self, other: object) -> bool: ...
     def __hash__(self) -> int: ...
-    def __call__(self, *args: P.args, **kwargs: P.kwargs) -> R: ...
+    def __call__(self, *args: _P.args, **kwargs: _P.kwargs) -> _R: ...
     @property
     def called(self) -> bool: ...
     def argspec(self, body: Callable[..., Any]) -> Signature: ...
@@ -59,7 +64,7 @@ class Task[**P, R]:
     ) -> list[Argument]: ...
 
 @overload
-def task[**P, R](
+def task(
     *args: Task[..., Any] | Call,
     name: str | None = ...,
     aliases: tuple[str, ...] = ...,
@@ -73,9 +78,9 @@ def task[**P, R](
     autoprint: bool = ...,
     iterable: Iterable[str] | None = ...,
     incrementable: Iterable[str] | None = ...,
-) -> Callable[[Callable[P, R]], Task[P, R]]: ...
+) -> Callable[[Callable[_P, _R]], Task[_P, _R]]: ...
 @overload
-def task[TaskT](
+def task(
     *args: Task[..., Any] | Call,
     name: str | None = ...,
     aliases: tuple[str, ...] = ...,
@@ -89,10 +94,10 @@ def task[TaskT](
     autoprint: bool = ...,
     iterable: Iterable[str] | None = ...,
     incrementable: Iterable[str] | None = ...,
-    klass: type[TaskT],
-) -> Callable[[Callable[..., Any]], TaskT]: ...
+    klass: type[_TaskT],
+) -> Callable[[Callable[..., Any]], _TaskT]: ...
 @overload
-def task[**P, R](func: Callable[P, R], /) -> Task[P, R]: ...
+def task(func: Callable[_P, _R], /) -> Task[_P, _R]: ...
 
 class Call:
     task: Task[..., Any]
@@ -116,6 +121,4 @@ class Call:
         self, into: type[Call] | None = ..., with_: dict[str, Any] | None = ...
     ) -> Call: ...
 
-def call[**P, R](
-    task: Task[P, R], *args: object, **kwargs: object
-) -> Call: ...
+def call(task: Task[_P, _R], *args: object, **kwargs: object) -> Call: ...

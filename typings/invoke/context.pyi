@@ -1,13 +1,14 @@
 from collections.abc import Generator, Mapping
 from contextlib import contextmanager
 from os import PathLike
-from typing import Literal, TextIO, TypedDict, Unpack
+from typing import Literal, TextIO, TypeAlias, TypedDict
 
 from invoke.config import Config, DataProxy
 from invoke.runners import Result
 from invoke.watchers import StreamWatcher
+from typing_extensions import Unpack
 
-type _Hide = (
+_Hide: TypeAlias = (
     Literal[True, False, "out", "stdout", "err", "stderr", "both"] | None
 )
 
