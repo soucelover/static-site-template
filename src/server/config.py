@@ -6,6 +6,7 @@ environment or `.env` file.
 """
 
 from pathlib import Path
+from typing import Literal
 
 from pydantic import DirectoryPath
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -26,14 +27,18 @@ class AppSettings(BaseSettings):
             of static files used as the site's content.
         GRACEFULSHUTDOWNTIMEOUT: `$APP_GRACEFULSHUTDOWNTIMEOUT`. Timeout
             of `uvicorn`'s graceful shutdown. Defaults to 10.
+        LOGGINGFORMAT: `$APP_LOGGINGFORMAT`. Format of logging.
+            Determines which logging configuration will be used. Console
+            is used by default.
         DEBUG: `$APP_DEBUG`. Debug mode. Defaults to False.
     """
 
     HOST: str = "0.0.0.0"  # noqa: S104
     PORT: int = 8000
-    RELOAD: bool = True
+    RELOAD: bool = False
     STATICFILES: DirectoryPath = Path("./static")
     GRACEFULSHUTDOWNTIMEOUT: int = 10
+    LOGGINGFORMAT: Literal["rich", "console", "structured"] = "console"
     DEBUG: bool = False
 
     model_config = SettingsConfigDict(

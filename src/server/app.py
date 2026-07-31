@@ -9,7 +9,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from starlette.staticfiles import StaticFiles
 
-from . import __version__
+from . import __version__ as version
 from .config import settings
 
 logger = logging.getLogger(__name__)
@@ -26,7 +26,7 @@ def setup_app() -> FastAPI:
         A set up and ready to use application object.
     """
     logger.info("Setting up a FastAPI application object")
-    app = FastAPI(debug=settings.DEBUG, version=__version__)
+    app = FastAPI(debug=settings.DEBUG, version=version)
 
     setup_routers(app)
     setup_middlewares(app)
@@ -62,4 +62,4 @@ def setup_middlewares(app: FastAPI) -> None:
         allow_methods=["*"],
         allow_headers=["*"],
     )
-    logger.debug("Подключено Middleware CORSMiddleware")
+    logger.debug("Using Middleware CORSMiddleware")

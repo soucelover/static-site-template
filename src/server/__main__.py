@@ -6,6 +6,9 @@ import sys
 
 import uvicorn
 
+from server.logging import get_config_path, setup_logging
+
+from . import __version__ as version
 from .config import settings
 
 logger = logging.getLogger(__name__)
@@ -43,6 +46,7 @@ def launch_server() -> None:
         port=settings.PORT,
         reload=settings.RELOAD,
         reload_dirs=["src"],
+        log_config=get_config_path(),
         log_level="debug",
         use_colors=True,
         loop="server.__main__:create_asyncio_event_loop",
@@ -53,6 +57,8 @@ def launch_server() -> None:
 
 def main() -> None:
     """Entry point of the whole FastAPI backend."""
+    setup_logging()
+    logger.info("Backend version: %s", version)
     launch_server()
 
 

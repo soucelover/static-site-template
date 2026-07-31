@@ -14,3 +14,6 @@ wheels/
 .vscode/*
 !.vscode/extensions.json
 !.vscode/launch.json
+
+# Configuration files
+.env
