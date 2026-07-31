@@ -15,7 +15,7 @@ from .config import settings
 logger = logging.getLogger(__name__)
 
 
-def setup_app(*, debug: bool = False) -> FastAPI:
+def setup_app() -> FastAPI:
     """FastAPI application object factory.
 
     Args:
@@ -26,7 +26,7 @@ def setup_app(*, debug: bool = False) -> FastAPI:
         A set up and ready to use application object.
     """
     logger.info("Setting up a FastAPI application object")
-    app = FastAPI(debug=debug, version=__version__)
+    app = FastAPI(debug=settings.DEBUG, version=__version__)
 
     setup_routers(app)
     setup_middlewares(app)

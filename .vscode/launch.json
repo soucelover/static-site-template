@@ -1,0 +1,12 @@
+{
+    // Official Microsoft documentation on Debugging: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Python Debugger: Module",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "server"
+        }
+    ]
+}

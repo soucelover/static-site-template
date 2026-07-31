@@ -24,12 +24,17 @@ class AppSettings(BaseSettings):
             production environment.
         STATICFILES: `$APP_STATICFILES`. Use this directory as a source
             of static files used as the site's content.
+        GRACEFULSHUTDOWNTIMEOUT: `$APP_GRACEFULSHUTDOWNTIMEOUT`. Timeout
+            of `uvicorn`'s graceful shutdown. Defaults to 10.
+        DEBUG: `$APP_DEBUG`. Debug mode. Defaults to False.
     """
 
     HOST: str = "0.0.0.0"  # noqa: S104
     PORT: int = 8000
     RELOAD: bool = True
     STATICFILES: DirectoryPath = Path("./static")
+    GRACEFULSHUTDOWNTIMEOUT: int = 10
+    DEBUG: bool = False
 
     model_config = SettingsConfigDict(
         env_file=".env",
