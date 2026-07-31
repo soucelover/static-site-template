@@ -1,3 +1,5 @@
+"""Package with all operational code of the static site's FastAPI backend."""
+
 from importlib import metadata
 
 __all__ = ["__version__"]
