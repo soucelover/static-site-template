@@ -46,23 +46,16 @@ TARGETS: dict[DockerTarget, Target] = {
     "dev": {
         "compose_files": [DOCKER_FOLDER / "./compose.yaml"],
         "displayed_name": "The development container",
-        "main_service": "test-site",
+        "main_service": "backend",
     },
     "prod": {
         "compose_files": [
-            DOCKER_FOLDER / "./compose.yaml",
-            DOCKER_FOLDER / "./compose.nginx.yaml",
+            DOCKER_FOLDER / "./compose.yaml"
+            # TIP: Write an nginx configuration for your site
+            # DOCKER_FOLDER / "./compose.nginx.yaml",
         ],
         "displayed_name": "The production container",
-        "main_service": "test-site",
-    },
-    "report": {
-        "compose_files": [
-            DOCKER_FOLDER / "./compose.yaml",
-            DOCKER_FOLDER / "./compose.report.yaml",
-        ],
-        "displayed_name": "The production container",
-        "main_service": "test-site",
+        "main_service": "backend",
     },
 }
 TARGET_OPT_HELP = (
@@ -117,7 +110,7 @@ def up(  # noqa: PLR0913
     start: bool = True,
 ) -> None:
     """Docker: Собирает, создаёт и запускает контейнер."""
-    os.environ["PORT"] = str(port)
+    os.environ["APP_PORT"] = str(port)
     os.environ["FEST_SITE_VERSION"] = version
 
     try:

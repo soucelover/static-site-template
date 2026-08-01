@@ -1,6 +1,7 @@
 [project]
 # TIP: Change it to the name of your repository
 name = "static-site-template"
+version = "0.1.0"
 
 # TIP: Fill all the fields below
 description = "Your project description here."
@@ -23,8 +24,6 @@ keywords = []
 
 license = "MIT"
 license-files = ["LICENSE"]
-
-dynamic = ["version"]
 
 # ===================
 # Requirements (Deps)
@@ -75,7 +74,7 @@ Changelog = "https://github.com/soucelover/static-site-template/releases"
 server = "server.__main__:main"
 
 [build-system]
-requires = ["hatchling", "hatch-vcs"]
+requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
@@ -83,9 +82,6 @@ packages = ["src/server"]
 
 [tool.hatch.build.targets.sdist]
 include = ["src/server", "pyproject.toml", "uv.lock", "tox.toml", "README.md"]
-
-[tool.hatch.version]
-source = "vcs"
 
 # =============
 # Ruff Settings

@@ -1,0 +1,22 @@
+networks:
+  server-network:
+    driver: bridge
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      target: production
+
+    # TIP: Change image and container names as you like
+    image: soucelover/static-site-template
+    restart: unless-stopped
+
+    networks:
+      - server-network
+    ports:
+      - ${APP_PORT:-8000}:8000 # FastAPI server port
+    
+    volumes:
+      - ./static/:/app/static/:ro
